@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Machine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="atm-body">
+    <div class="atm-screen" id="screen">
+      <div class="screen-content" id="screenContent">
+        <div class="screen-state active" id="stateWelcome">
+          <div class="atm-logo">🏦</div>
+          <h2>Welcome</h2>
+          <p id="welcomeSub">Set up your PIN to get started</p>
+          <div class="username-section" id="usernameSection">
+            <input type="text" class="username-input" id="usernameInput" placeholder="Enter your name" maxlength="20">
+            <button class="btn-primary btn-sm" onclick="setUsername()">Save</button>
+          </div>
+          <p class="welcome-greeting" id="welcomeGreeting"></p>
+          <div class="welcome-actions">
+            <button class="btn-primary" onclick="showCreatePin()">Create PIN</button>
+            <button class="btn-secondary" onclick="insertCard()">I have a PIN</button>
+          </div>
+        </div>
+
+        <div class="screen-state" id="statePin">
+          <div class="screen-header">Enter PIN</div>
+          <div class="pin-visibility-toggle" onclick="togglePinVisibility()" id="pinToggleBtn">👁️ <span>Show</span></div>
+          <div class="pin-display" id="pinDisplay">
+            <span class="pin-text" id="pinText"></span>
+          </div>
+          <div class="pin-dots" id="pinDots">
+            <span class="dot" id="dot0"></span>
+            <span class="dot" id="dot1"></span>
+            <span class="dot" id="dot2"></span>
+            <span class="dot" id="dot3"></span>
+          </div>
+          <div class="keypad" id="pinKeypad">
+            <button class="key" onclick="pressKey('1')">1</button>
+            <button class="key" onclick="pressKey('2')">2</button>
+            <button class="key" onclick="pressKey('3')">3</button>
+            <button class="key" onclick="pressKey('4')">4</button>
+            <button class="key" onclick="pressKey('5')">5</button>
+            <button class="key" onclick="pressKey('6')">6</button>
+            <button class="key" onclick="pressKey('7')">7</button>
+            <button class="key" onclick="pressKey('8')">8</button>
+            <button class="key" onclick="pressKey('9')">9</button>
+            <button class="key key-clear" onclick="clearPin()">Clear</button>
+            <button class="key" onclick="pressKey('0')">0</button>
+            <button class="key key-enter" onclick="verifyPin()">Enter</button>
+          </div>
+          <div class="error-msg" id="pinError"></div>
+          <button class="btn-secondary back-btn" onclick="goToWelcome()">Back</button>
+        </div>
+
+        <div class="screen-state" id="stateCreatePin">
+          <div class="screen-header">Create Your PIN</div>
+          <p class="step-label">Choose a 4-digit PIN</p>
+          <div class="pin-visibility-toggle" onclick="toggleCreatePinVisibility()" id="createPinToggleBtn">👁️ <span>Show</span></div>
+          <div class="pin-display" id="createPinDisplay">
+            <span class="pin-text pin-text-lg" id="createPinText"></span>
+          </div>
+          <div class="pin-dots" id="createPinDots">
+            <span class="dot" id="crtDot0"></span>
+            <span class="dot" id="crtDot1"></span>
+            <span class="dot" id="crtDot2"></span>
+            <span class="dot" id="crtDot3"></span>
+          </div>
+          <div class="keypad">
+            <button class="key" onclick="pressCreateKey('1')">1</button>
+            <button class="key" onclick="pressCreateKey('2')">2</button>
+            <button class="key" onclick="pressCreateKey('3')">3</button>
+            <button class="key" onclick="pressCreateKey('4')">4</button>
+            <button class="key" onclick="pressCreateKey('5')">5</button>
+            <button class="key" onclick="pressCreateKey('6')">6</button>
+            <button class="key" onclick="pressCreateKey('7')">7</button>
+            <button class="key" onclick="pressCreateKey('8')">8</button>
+            <button class="key" onclick="pressCreateKey('9')">9</button>
+            <button class="key key-clear" onclick="clearCreatePin()">Clear</button>
+            <button class="key" onclick="pressCreateKey('0')">0</button>
+            <button class="key key-enter" onclick="confirmCreatePin()">Enter</button>
+          </div>
+          <div class="error-msg" id="createPinError"></div>
+          <button class="btn-secondary back-btn" onclick="goToWelcome()">Back</button>
+        </div>
+
+        <div class="screen-state" id="stateCreatePinConfirm">
+          <div class="screen-header">Confirm Your PIN</div>
+          <p class="step-label">Re-enter your 4-digit PIN</p>
+          <div class="pin-visibility-toggle" onclick="toggleCreateConfirmVisibility()" id="createConfirmToggleBtn">👁️ <span>Show</span></div>
+          <div class="pin-dots" id="createConfirmDots">
+            <span class="dot" id="ccrDot0"></span>
+            <span class="dot" id="ccrDot1"></span>
+            <span class="dot" id="ccrDot2"></span>
+            <span class="dot" id="ccrDot3"></span>
+          </div>
+          <div class="keypad">
+            <button class="key" onclick="pressCreateConfirmKey('1')">1</button>
+            <button class="key" onclick="pressCreateConfirmKey('2')">2</button>
+            <button class="key" onclick="pressCreateConfirmKey('3')">3</button>
+            <button class="key" onclick="pressCreateConfirmKey('4')">4</button>
+            <button class="key" onclick="pressCreateConfirmKey('5')">5</button>
+            <button class="key" onclick="pressCreateConfirmKey('6')">6</button>
+            <button class="key" onclick="pressCreateConfirmKey('7')">7</button>
+            <button class="key" onclick="pressCreateConfirmKey('8')">8</button>
+            <button class="key" onclick="pressCreateConfirmKey('9')">9</button>
+            <button class="key key-clear" onclick="clearCreateConfirm()">Clear</button>
+            <button class="key" onclick="pressCreateConfirmKey('0')">0</button>
+            <button class="key key-enter" onclick="finalizeCreatePin()">Enter</button>
+          </div>
+          <div class="error-msg" id="createConfirmError"></div>
+          <button class="btn-secondary back-btn" onclick="showCreatePin()">Back</button>
+        </div>
+
+        <div class="screen-state" id="stateMenu">
+          <div class="screen-header">Main Menu</div>
+          <div class="account-info" id="menuUserDisplay">Welcome, User</div>
+          <div class="menu-grid">
+            <button class="menu-btn" onclick="showBalance()">
+              <span class="menu-icon">💰</span>
+              Balance
+            </button>
+            <button class="menu-btn" onclick="showDeposit()">
+              <span class="menu-icon">💵</span>
+              Deposit
+            </button>
+            <button class="menu-btn" onclick="showWithdraw()">
+              <span class="menu-icon">🏧</span>
+              Withdraw
+            </button>
+            <button class="menu-btn" onclick="showHistory()">
+              <span class="menu-icon">📋</span>
+              History
+            </button>
+            <button class="menu-btn" onclick="showChangePin()">
+              <span class="menu-icon">🔑</span>
+              Change PIN
+            </button>
+            <button class="menu-btn menu-btn-exit" onclick="exitATM()">
+              <span class="menu-icon">🚪</span>
+              Exit
+            </button>
+          </div>
+        </div>
+
+        <div class="screen-state" id="stateChangePin">
+          <div class="screen-header">Change PIN</div>
+          <div class="change-pin-step active" id="pinStepCurrent">
+            <p class="step-label">Enter Current PIN</p>
+            <div class="pin-dots" id="pinDotsCurrent">
+              <span class="dot" id="curDot0"></span>
+              <span class="dot" id="curDot1"></span>
+              <span class="dot" id="curDot2"></span>
+              <span class="dot" id="curDot3"></span>
+            </div>
+            <div class="keypad">
+              <button class="key" onclick="pressChangeKey('1','current')">1</button>
+              <button class="key" onclick="pressChangeKey('2','current')">2</button>
+              <button class="key" onclick="pressChangeKey('3','current')">3</button>
+              <button class="key" onclick="pressChangeKey('4','current')">4</button>
+              <button class="key" onclick="pressChangeKey('5','current')">5</button>
+              <button class="key" onclick="pressChangeKey('6','current')">6</button>
+              <button class="key" onclick="pressChangeKey('7','current')">7</button>
+              <button class="key" onclick="pressChangeKey('8','current')">8</button>
+              <button class="key" onclick="pressChangeKey('9','current')">9</button>
+              <button class="key key-clear" onclick="clearChangePin('current')">Clear</button>
+              <button class="key" onclick="pressChangeKey('0','current')">0</button>
+              <button class="key key-enter" onclick="verifyCurrentPin()">Enter</button>
+            </div>
+          </div>
+          <div class="change-pin-step" id="pinStepNew">
+            <p class="step-label">Enter New 4-Digit PIN</p>
+            <div class="pin-dots" id="pinDotsNew">
+              <span class="dot" id="newDot0"></span>
+              <span class="dot" id="newDot1"></span>
+              <span class="dot" id="newDot2"></span>
+              <span class="dot" id="newDot3"></span>
+            </div>
+            <div class="keypad">
+              <button class="key" onclick="pressChangeKey('1','new')">1</button>
+              <button class="key" onclick="pressChangeKey('2','new')">2</button>
+              <button class="key" onclick="pressChangeKey('3','new')">3</button>
+              <button class="key" onclick="pressChangeKey('4','new')">4</button>
+              <button class="key" onclick="pressChangeKey('5','new')">5</button>
+              <button class="key" onclick="pressChangeKey('6','new')">6</button>
+              <button class="key" onclick="pressChangeKey('7','new')">7</button>
+              <button class="key" onclick="pressChangeKey('8','new')">8</button>
+              <button class="key" onclick="pressChangeKey('9','new')">9</button>
+              <button class="key key-clear" onclick="clearChangePin('new')">Clear</button>
+              <button class="key" onclick="pressChangeKey('0','new')">0</button>
+              <button class="key key-enter" onclick="confirmNewPin()">Enter</button>
+            </div>
+          </div>
+          <div class="change-pin-step" id="pinStepConfirm">
+            <p class="step-label">Confirm New PIN</p>
+            <div class="pin-dots" id="pinDotsConfirm">
+              <span class="dot" id="conDot0"></span>
+              <span class="dot" id="conDot1"></span>
+              <span class="dot" id="conDot2"></span>
+              <span class="dot" id="conDot3"></span>
+            </div>
+            <div class="keypad">
+              <button class="key" onclick="pressChangeKey('1','confirm')">1</button>
+              <button class="key" onclick="pressChangeKey('2','confirm')">2</button>
+              <button class="key" onclick="pressChangeKey('3','confirm')">3</button>
+              <button class="key" onclick="pressChangeKey('4','confirm')">4</button>
+              <button class="key" onclick="pressChangeKey('5','confirm')">5</button>
+              <button class="key" onclick="pressChangeKey('6','confirm')">6</button>
+              <button class="key" onclick="pressChangeKey('7','confirm')">7</button>
+              <button class="key" onclick="pressChangeKey('8','confirm')">8</button>
+              <button class="key" onclick="pressChangeKey('9','confirm')">9</button>
+              <button class="key key-clear" onclick="clearChangePin('confirm')">Clear</button>
+              <button class="key" onclick="pressChangeKey('0','confirm')">0</button>
+              <button class="key key-enter" onclick="finalizePinChange()">Enter</button>
+            </div>
+          </div>
+          <div class="error-msg" id="changePinError"></div>
+          <div class="success-msg" id="changePinSuccess"></div>
+          <button class="btn-secondary back-btn" onclick="goToMenu()">Back</button>
+        </div>
+
+        <div class="screen-state" id="stateBalance">
+          <div class="screen-header">Account Balance</div>
+          <div class="balance-amount" id="balanceAmount">$0.00</div>
+          <div class="balance-actions">
+            <button class="btn-primary" onclick="goToMenu()">Back to Menu</button>
+            <button class="btn-secondary" onclick="exitATM()">Exit</button>
+          </div>
+        </div>
+
+        <div class="screen-state" id="stateDeposit">
+          <div class="screen-header">Deposit Amount</div>
+          <div class="amount-input-wrapper">
+            <span class="dollar-sign">$</span>
+            <input type="text" class="amount-input" id="depositInput" placeholder="0.00" readonly>
+          </div>
+          <div class="keypad" id="depositKeypad">
+            <button class="key" onclick="pressDepositKey('1')">1</button>
+            <button class="key" onclick="pressDepositKey('2')">2</button>
+            <button class="key" onclick="pressDepositKey('3')">3</button>
+            <button class="key" onclick="pressDepositKey('4')">4</button>
+            <button class="key" onclick="pressDepositKey('5')">5</button>
+            <button class="key" onclick="pressDepositKey('6')">6</button>
+            <button class="key" onclick="pressDepositKey('7')">7</button>
+            <button class="key" onclick="pressDepositKey('8')">8</button>
+            <button class="key" onclick="pressDepositKey('9')">9</button>
+            <button class="key key-clear" onclick="clearDeposit()">Clear</button>
+            <button class="key" onclick="pressDepositKey('0')">0</button>
+            <button class="key" onclick="pressDepositKey('.')">.</button>
+            <button class="key key-enter key-wide" onclick="confirmDeposit()">Enter</button>
+          </div>
+          <div class="error-msg" id="depositError"></div>
+          <button class="btn-secondary back-btn" onclick="goToMenu()">Back</button>
+        </div>
+
+        <div class="screen-state" id="stateWithdraw">
+          <div class="screen-header">Withdraw Amount</div>
+          <div class="quick-amounts">
+            <button class="quick-btn" onclick="setWithdraw('20')">$20</button>
+            <button class="quick-btn" onclick="setWithdraw('40')">$40</button>
+            <button class="quick-btn" onclick="setWithdraw('60')">$60</button>
+            <button class="quick-btn" onclick="setWithdraw('80')">$80</button>
+            <button class="quick-btn" onclick="setWithdraw('100')">$100</button>
+            <button class="quick-btn" onclick="setWithdraw('200')">$200</button>
+          </div>
+          <div class="amount-input-wrapper">
+            <span class="dollar-sign">$</span>
+            <input type="text" class="amount-input" id="withdrawInput" placeholder="0.00" readonly>
+          </div>
+          <div class="keypad" id="withdrawKeypad">
+            <button class="key" onclick="pressWithdrawKey('1')">1</button>
+            <button class="key" onclick="pressWithdrawKey('2')">2</button>
+            <button class="key" onclick="pressWithdrawKey('3')">3</button>
+            <button class="key" onclick="pressWithdrawKey('4')">4</button>
+            <button class="key" onclick="pressWithdrawKey('5')">5</button>
+            <button class="key" onclick="pressWithdrawKey('6')">6</button>
+            <button class="key" onclick="pressWithdrawKey('7')">7</button>
+            <button class="key" onclick="pressWithdrawKey('8')">8</button>
+            <button class="key" onclick="pressWithdrawKey('9')">9</button>
+            <button class="key key-clear" onclick="clearWithdraw()">Clear</button>
+            <button class="key" onclick="pressWithdrawKey('0')">0</button>
+            <button class="key key-enter" onclick="confirmWithdraw()">Enter</button>
+          </div>
+          <div class="error-msg" id="withdrawError"></div>
+          <button class="btn-secondary back-btn" onclick="goToMenu()">Back</button>
+        </div>
+
+        <div class="screen-state" id="stateHistory">
+          <div class="screen-header">Transaction History</div>
+          <div class="history-list" id="historyList">
+            <div class="history-empty">No transactions yet</div>
+          </div>
+          <div class="balance-actions">
+            <button class="btn-primary" onclick="goToMenu()">Back to Menu</button>
+            <button class="btn-secondary" onclick="exitATM()">Exit</button>
+          </div>
+        </div>
+
+        <div class="screen-state" id="stateExit">
+          <div class="atm-logo">👋</div>
+          <h2>Thank You</h2>
+          <p>Have a great day!</p>
+          <div class="exit-receipt" id="exitReceipt"></div>
+          <button class="btn-primary" onclick="resetATM()">Another Transaction</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="atm-brand">
+      <span class="brand-text">SECURE BANK</span>
+      <span class="brand-sub">ATM</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
